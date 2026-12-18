@@ -808,9 +808,9 @@ function renderQ(){
     ${q.case?`<div class="case"><div class="av">${esc(initials(q.case))}</div><p><b>Patient</b>${esc(q.case)}</p></div>`:''}
     <h2 class="q" id="qtext" tabindex="-1">${esc(q.q)}</h2>
     ${body}
-    ${R.answered?`<div class="fb ${good?'good':'bad'}"><h3>${good?'Rigtigt!':'Ikke helt. Rigtigt svar: '+esc(right)}</h3><p>${esc(q.w)}</p>${q.img?`<div class="fig">${q.img}</div>`:''}${longFor(q)?`<button class="morebtn" id="more" aria-expanded="${R.more!==false}">${R.more!==false?'Skjul fuld forklaring':'Vis fuld forklaring'}</button>${R.more!==false?`<div class="long">${longFor(q)}</div>`:''}`:''}</div>`:''}
+    ${R.answered?`<div class="fb ${good?'good':'bad'}"><h3>${good?'Rigtigt!':'Ikke helt. Rigtigt svar: '+esc(right)}</h3><p>${esc(q.w)}</p>${q.img?`<div class="fig">${q.img}</div>`:''}${longFor(q)?`<button class="morebtn" id="more" aria-expanded="${!!R.more}">${R.more?'Skjul fuld forklaring':'Vis fuld forklaring'}</button>${R.more?`<div class="long">${longFor(q)}</div>`:''}`:''}</div>`:''}
     <div class="row">${R.answered?`<button class="btn" id="nx">${R.idx+1<total?'Næste':'Se resultat'}</button>`:''}<button class="btn link" id="stop">Stop og se resultat</button>${G.tab==='prep'?'<button class="btn link" data-prepback="1">Tilbage til præparater</button>':''}</div>`;
-  if(R.answered)$('#nx').focus();else if(q.t==='num')$('#numin').focus();
+  if(R.answered)$('#nx').focus({preventScroll:true});else if(q.t==='num')$('#numin').focus();
 }
 function answer(oi){
   const R=G.run;if(R.answered)return;
@@ -995,8 +995,8 @@ document.addEventListener('click',e=>{
   if(t.dataset.bk!==undefined){const R=G.run;const S=SORT[R.set];const it=S.it[R.items[R.k]];const ok=+t.dataset.bk===it[1];
     if(ok)R.right++;else R.wrong.push(R.items[R.k]);R.last={ok};gain(ok);record('sort',null,ok);renderSort();renderSide();return}
   switch(t.id){
-    case 'more':{G.run.more=!(G.run.more!==false);renderQ();$('#more')?.focus();return}
-    case 'nx':{const R=G.run;R.idx++;R.more=true;R.answered=false;R.pick=null;R.order=null;R.val='';render();if(byId[R.ids[R.idx]]?.t!=='num')$('#qtext')?.focus();return}
+    case 'more':{G.run.more=!G.run.more;renderQ();$('#more')?.focus({preventScroll:true});return}
+    case 'nx':{const R=G.run;R.idx++;R.more=false;R.answered=false;R.pick=null;R.order=null;R.val='';render();if(byId[R.ids[R.idx]]?.t!=='num')$('#qtext')?.focus();return}
     case 'stop':G.run.done=true;render();return;
     case 'again':newRun();render();return;
     case 'reset':G.confirmReset=true;render();return;
